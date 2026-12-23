@@ -187,7 +187,7 @@ class Database:
         """Return sub_ids that have been fully processed."""
         with self._lock:
             rows = self.conn.execute(
-                "SELECT sub_id FROM lectures WHERE course_id = ? AND processed_at IS NOT NULL",
+                "SELECT sub_id FROM lectures WHERE course_id = ? AND processed_at IS NOT NULL AND summary IS NOT NULL AND TRIM(summary) != ''",
                 (course_id,),
             ).fetchall()
         return {row["sub_id"] for row in rows}
